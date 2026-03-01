@@ -1,0 +1,24 @@
+{
+  "name": "chart-the-stock-market",
+  "version": "1.0.0",
+  "description": "Full-stack stock chart app with real-time updates",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "stocks",
+    "chart",
+    "socket.io",
+    "freecodecamp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

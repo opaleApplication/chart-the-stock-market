@@ -1,0 +1,142 @@
+:root {
+  --bg: #101726;
+  --panel: #1c2538;
+  --panel-border: #2f3b55;
+  --text: #ecf0fa;
+  --muted: #a5b0c7;
+  --danger: #f47b7b;
+  --ok: #7dc58f;
+  --accent: #78b8ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top right, #1c2f52 0%, var(--bg) 40%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app {
+  width: min(1100px, 92vw);
+  margin: 2rem auto;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 300px 1fr;
+}
+
+.panel,
+.chart-wrapper {
+  background: rgba(28, 37, 56, 0.85);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.panel h1,
+.panel h2 {
+  margin: 0 0 0.75rem;
+}
+
+.hint {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input {
+  flex: 1;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: #0f1728;
+  color: var(--text);
+  padding: 0.6rem 0.7rem;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #0d1830;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+#message {
+  min-height: 1.2rem;
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+
+.message-error {
+  color: var(--danger) !important;
+}
+
+.message-ok {
+  color: var(--ok) !important;
+}
+
+.chart-wrapper {
+  grid-row: span 2;
+  min-height: 420px;
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 420px;
+}
+
+.stocks-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.stocks-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  background: #111a2f;
+  border: 1px solid #2f3b55;
+  border-radius: 8px;
+}
+
+.remove-btn {
+  background: #f4d3d3;
+  color: #551414;
+  padding: 0.35rem 0.55rem;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-wrapper {
+    grid-row: auto;
+  }
+}

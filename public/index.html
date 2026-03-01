@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chart the Stock Market</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1>Chart the Stock Market</h1>
+        <p class="hint">Add or remove stock symbols and watch updates in real time.</p>
+        <form id="add-stock-form" autocomplete="off">
+          <label for="symbol-input">Stock symbol</label>
+          <div class="row">
+            <input id="symbol-input" name="symbol" type="text" maxlength="12" placeholder="AAPL" required />
+            <button type="submit">Add</button>
+          </div>
+        </form>
+        <p id="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="chart-wrapper">
+        <canvas id="stock-chart"></canvas>
+      </section>
+
+      <section class="panel">
+        <h2>Tracked Stocks</h2>
+        <ul id="stocks-list" class="stocks-list"></ul>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
